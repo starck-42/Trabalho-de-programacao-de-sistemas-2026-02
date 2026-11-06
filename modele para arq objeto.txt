@@ -1,0 +1,18 @@
+// CABEÇALHO DO MÓDULO
+TAMANHO_CODIGO  37      // total de instruções
+TAMANHO_DADOS   6       // total de variáveis .byte
+
+// TABELA DE DEFINIÇÕES (Símbolos exportados com GLOBAL)
+GLOBAIS 2
+variavel  5  0          // nome, endereco, tipo (0 = dado)
+LABEL     0  1          // nome, endereco, tipo (1 = codigo)
+
+// TABELA DE USOS (Onde os EXTERN foram usados)
+USOS 1
+OUTRO_ARQUIVO 4         // nome_do_simbolo, endereco_cs_onde_foi_usado
+
+// CÓDIGO DE MÁQUINA
+11 0 0 0
+11 1 0 0
+4 1 0 0
+...

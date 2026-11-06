@@ -1,0 +1,68 @@
+val1   .byte 4  // Primeira posição de memória  
+val2  .byte 4   // Segunda posição de memória  
+result  .byte 4    // terceira posição de memória 
+NUM1 .byte 4
+NUM2 .byte 4
+
+GLOBAL variavel .byte 4 // variavel exportada
+EXTERN campo      // vairiavel importada
+EXTERN OUTRO_ARQUIVO  // rotulo importado
+GLOBAL LABEL // rotulo exportado
+
+  // leitura de dados  
+   L
+   
+   in val1
+   in val2 
+    // Carregar valores da memória para os registradores 
+   mv    r1 val1   // Carrega o valor de val1 para r1 
+   mv    r2 val2  // Carrega o valor de val2 para r2 
+
+   beq r1 r2 OUTRO_ARQUIVO
+   
+    // Executa a soma 
+    add    r1  r2 //(r1 armazena o resultado da soma) 
+    // Armazena o resultado na memória 
+    st   result r1 // Salva r1 no endereço de result 
+    out result    //Imprime o conteúdo de result     
+    blt r1 G // pula pro label G se o resultado for menor que 0
+    br F           //Salta para o endereço L 
+    // Finaliza o programa  
+    stp 
+
+    F 
+    in NUM1
+    in NUM2
+    mv r1 NUM1
+    mv r2 NUM2
+    div r1 r2
+    st result r1
+    out result
+    bgt r1 L  // vai pro label L se resultado > 0
+    stp     
+
+    G
+    in NUM1
+    in NUM2
+    mv r1 NUM1
+    mv r2 NUM2
+    sub r1 r2
+    st result r1
+    out result
+    bgt r1 L
+    stp
+
+    H  
+    in NUM1
+    in NUM2
+    mv r1 NUM1
+    mv r2 NUM2
+    mul r1 r2
+    st result r1
+    out result
+    stp 
+    
+    P
+    R
+    S
+    T

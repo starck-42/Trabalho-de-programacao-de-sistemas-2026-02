@@ -1,0 +1,21 @@
+EXTERN val1 
+EXTERN val2 
+EXTERN result 
+EXTERN DIV_START
+
+GLOBAL MUL_START
+// leitura de dados  
+in val1
+in val2
+
+// Carregar valores da memória para os registradores 
+mv r1 val1
+mv r2 val2
+
+mul r1 r2 
+// Armazena o resultado na memória 
+st result r1 
+out result    
+    
+// Finaliza o programa  
+br DIV_START

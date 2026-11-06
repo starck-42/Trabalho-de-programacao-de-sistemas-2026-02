@@ -1,0 +1,19 @@
+val1   .byte 4  // Primeira posição de memória  
+val2  .byte 4   // Segunda posição de memória  
+result  .byte 4    // terceira posição de memória 
+ 
+  // leitura de dados  
+   L 
+   in val1 
+   in val2 
+    // Carregar valores da memória para os registradores 
+   mv    r1 val1   // Carrega o valor de val1 para r1 
+   mv    r2 val2  // Carrega o valor de val2 para r2 
+    // Executa a soma 
+    add    r1  r2 //(r1 armazena o resultado da soma) 
+    // Armazena o resultado na memória 
+    st   result r1 // Salva r1 no endereço de result 
+    out result    //Imprime o conteúdo de result 
+    br L           //Salta para o endereço L 
+    // Finaliza o programa  
+    stp 

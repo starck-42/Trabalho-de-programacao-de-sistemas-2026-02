@@ -1,0 +1,16 @@
+# Binários gerados pelo Makefile
+montador
+simulador
+ligador
+
+# Arquivos de compilação intermediários
+*.o
+*.so
+*.a
+
+# Arquivos de backup / editores
+*~
+*.swp
+*.swo
+.vscode/
+.idea/

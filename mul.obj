@@ -1,0 +1,19 @@
+8 0
+1
+MUL_START 0 1
+7
+val1 0
+val2 1
+val1 2
+val2 3
+result 5
+result 6
+DIV_START 7
+11 0 0 0
+11 0 0 0
+4 1 0 0
+4 2 0 0
+2 1 2 0
+5 0 1 0
+10 0 0 0
+6 0 0 0
