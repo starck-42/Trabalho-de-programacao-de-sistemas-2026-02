@@ -126,9 +126,9 @@ Passo 2, monta o executavel, juntando os executaveis dos n .obj e ajustando o en
 1° tem que ajustar os endereços da instruções 
 2°,  depois ocorrencias das variaveis
 
-### Criar 4 arquivos para testar o ligador
+### Criar 4 arquivos para testar o ligador [✅]
 
-### Configurar git, com comando .\commit
+### Configurar git, com comando .\commit [✅]
 
 __________________________________________________________________________________________
 
@@ -195,3 +195,5 @@ make
 ./simulador
 
 
+### GIT
+git add . && git commit -m "Atualizações no projeto" && git push
