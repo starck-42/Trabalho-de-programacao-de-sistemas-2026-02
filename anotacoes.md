@@ -175,6 +175,11 @@ EXTERN Iniciar             ; avisa que "Iniciar" vem de fora
 # 27-11-2026 (a fazer)
 - revisar montador [✅]
 - testar tudo [fazendo]
+    - erro de registrador[✅]
+    - erro de nome devariavel[✅]
+    - erro de nome de instrução[✅]
+    - erro de global e extern[✅]
+    - testar ligação de arquivos diferentes
 
 
 # COMANDOS PARA EXECUTAR O ROLÊ

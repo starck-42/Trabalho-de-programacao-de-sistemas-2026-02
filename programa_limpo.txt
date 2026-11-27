@@ -1,4 +1,4 @@
-EXTERN val1 
+GLOBAL val1 
 EXTERN val2 
 EXTERN result 
 EXTERN MUL_START
