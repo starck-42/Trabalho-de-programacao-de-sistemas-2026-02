@@ -1,9 +1,10 @@
 8 0
-2
-val1 0 1
+1
 SUB_START 0 1
-5
+7
+val1 0
 val2 1
+val1 2
 val2 3
 result 5
 result 6

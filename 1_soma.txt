@@ -2,6 +2,8 @@ GLOBAL val1 .byte 4
 GLOBAL val2 .byte 4   
 GLOBAL result .byte 4     
 EXTERN SUB_START
+EXTERN MUL_START
+EXTERN DIV_START
 
 GLOBAL SOMA_START
 // leitura de dados  
@@ -18,4 +20,8 @@ st result r1
 out result    
     
 // Finaliza o programa  
-br SUB_START
+beq r1 r2 MUL_START // se r1 igual a r2: depois d soma , r1 e r2 devem ser iguais
+bgt r1 SUB_START // se resultado maior que 0: r1= qualqur numero > q 0
+blt r1 DIV_START // se r1 menor que 0: depois da soma, r1 deve ser menor que 0
+
+stp

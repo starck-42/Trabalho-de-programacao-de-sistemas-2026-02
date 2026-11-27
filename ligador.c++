@@ -150,13 +150,13 @@ bool passo_2_ligador(int total_arquivos, char *arquivos_obj[], simbolo tabela_gl
             int opcode = codigo_final[pos_instrucao].operador; // guarda operador (numero da instrução) numa variavel amigavel
 
             //verifica opcode pra saber onde vai resolver o enderçeo
-            if (opcode == 7 || opcode == 8)
+            if (opcode == 7)
             {
                 codigo_final[pos_instrucao].op3 = endereco_resolvido;
             }
             else 
             {
-                if (opcode == 4 || opcode == 9)
+                if (opcode == 4 || opcode == 9 || opcode == 8)
                 {
                     codigo_final[pos_instrucao].op2 = endereco_resolvido;
                 }

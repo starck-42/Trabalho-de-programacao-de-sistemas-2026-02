@@ -1,9 +1,11 @@
-GLOBAL val1 
-EXTERN val2 
-EXTERN result 
+GLOBAL val1 .byte 4  
+GLOBAL val2 .byte 4   
+GLOBAL result .byte 4     
+EXTERN SUB_START
 EXTERN MUL_START
+EXTERN DIV_START
 
-GLOBAL SUB_START
+GLOBAL SOMA_START
 
 in val1
 in val2
@@ -12,10 +14,14 @@ in val2
 mv r1 val1
 mv r2 val2
 
-sub r1 r2 
+add r1 r2 
 
 st result r1 
 out result    
 
 
-br MUL_START
+beq r1 r2 MUL_START 
+bgt r1 SUB_START 
+blt r1 DIV_START 
+
+stp
