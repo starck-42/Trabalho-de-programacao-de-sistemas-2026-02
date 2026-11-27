@@ -9,14 +9,14 @@ int traduzir_operando (const char* token, simbolo tabela_simbolos[], int total_s
 
     for (int i = 0; i < total_simbolos; i++)
     {
-        if (strcmp(tabela_simbolos[i].nome, token) == 0)
+        if (strcmp(tabela_simbolos[i].nome, token) == 0) // se a palavra/token for um simbolo
         {
             if (tabela_simbolos[i].tipo == 2) // extern
             {
-                strcpy(tabela_usos[total_usos].nome, token); // preenche tabela de usos e incrementa seu contador
-                tabela_usos[total_usos].endereco_de_uso = cs;
-                total_usos++;
-                return 0;
+                strcpy(tabela_usos[total_usos].nome, token); // coloca a palavra na tabela de usos
+                tabela_usos[total_usos].endereco_de_uso = cs; // bota a posição em que a palavra é USADA NUMA INSTRUÇÃO, naõ incluiu a declaração
+                total_usos++; // incrementa contador de usos / aparições dos extern
+                return 0; // esse zero vai para o op que recebe aquele extern
             }
             else
             {
@@ -52,18 +52,18 @@ bool segunda_passagem(const char* arq_limpo, regra_instrucao dicionario[], codig
 
         if (strcmp(palavra, "EXTERN") == 0)
         {
-            arquivo >> palavra;
+            arquivo >> palavra; // Pular variavel extern
             continue;
         }
         else
         {
             if (strcmp(palavra, "GLOBAL") == 0)
             {
-                arquivo >> palavra;
+                arquivo >> palavra; // pula nome da variavel
                 arquivo >> proxima_palavra;
                 if (strcmp(proxima_palavra, ".byte") == 0)
                 {
-                    arquivo >> proxima_palavra;
+                    arquivo >> proxima_palavra; // pula .byte
                     continue;
                 }
                 else // é rotulo global
@@ -83,7 +83,7 @@ bool segunda_passagem(const char* arq_limpo, regra_instrucao dicionario[], codig
             
             if (strcmp(proxima_palavra, ".byte") == 0) // verifica se é uma variavel
             {
-                arquivo >> palavra;
+                arquivo >> palavra; // pula palavra
                 continue;
             }
             else
@@ -102,7 +102,7 @@ bool segunda_passagem(const char* arq_limpo, regra_instrucao dicionario[], codig
                 }
             }
         }
-        // é uma instrução
+        // certeza que é uma instrução
 
         mem_codigo[cs].operador = dicionario[indice_instrucao].opcode;
         mem_codigo[cs].op1 = 0;
@@ -152,7 +152,7 @@ bool segunda_passagem(const char* arq_limpo, regra_instrucao dicionario[], codig
             }
             mem_codigo[cs].op3 = valor;
         }
-        cs++;
+        cs++; // cs relativo a este programa
     }
     total_instrucoes = cs;
     arquivo.close();

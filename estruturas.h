@@ -28,7 +28,7 @@ typedef struct simbolo // para tabela de simbolos - variaveis e labels
     char nome[20];
     int endereco;
     int tipo;
-    bool is_public; // true para as variaveis .byte 4
+    bool is_public; // true para as variaveis .byte 4 GLOBAL
 } simbolo;
 
 typedef struct simbolo_externo // TABELA para guardar as variaveis externas que serão usadas para preencher nosso codigo

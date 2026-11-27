@@ -18,7 +18,7 @@ bool simbolo_existe(const char* nome, simbolo tabela_simbolos[], int total_simbo
 } 
 
 bool primeira_passagem (const char *arq_limpo, regra_instrucao dicionario[], simbolo tabela_simbolos[], int &total_simbolos)
-{ // caça pelas variaveis e rotulos
+{ // caça pelas variaveis e rotulos. ESQUECE INSTRUÇÕA
     ifstream arquivo(arq_limpo); // modo leitura
     if (!arquivo.is_open())
     {
@@ -47,7 +47,7 @@ bool primeira_passagem (const char *arq_limpo, regra_instrucao dicionario[], sim
 
         if (strcmp (palavra, "EXTERN") == 0) // EXTERN identificado
         {
-            arquivo >> palavra; // avança para o que deve sero nome da varivavel
+            arquivo >> palavra; // avança para o que deve ser o nome da varivavel
             if (eh_registrador(palavra)) // verifica se é um registrador // nao pode ser 
             {
                 cout << "ERRO (linha " << obter_linha_erro(arquivo) << "): Instrucao invalida -> " << palavra << endl;
@@ -62,9 +62,11 @@ bool primeira_passagem (const char *arq_limpo, regra_instrucao dicionario[], sim
                 return false;
             }
 
+            //se tiver tudo certo
+
             strcpy(tabela_simbolos[total_simbolos].nome, palavra);
             tabela_simbolos[total_simbolos].endereco = -1;
-            tabela_simbolos[total_simbolos].tipo = 2; // simblo estrangeiro
+            tabela_simbolos[total_simbolos].tipo = 2; // simblo estrangeiro EXTERN
             tabela_simbolos[total_simbolos].is_public = false;
             total_simbolos++;
             continue;
@@ -89,20 +91,20 @@ bool primeira_passagem (const char *arq_limpo, regra_instrucao dicionario[], sim
                     return false;
                 }
 
-                arquivo >> proxima_palavra;
+                arquivo >> proxima_palavra; // avança pra ver se é variavel ou label
 
                 if (strcmp (proxima_palavra, ".byte") == 0)
                 {
                     arquivo >> proxima_palavra;
                     strcpy(tabela_simbolos[total_simbolos].nome, palavra);
                     tabela_simbolos[total_simbolos].endereco = contador_dados;
-                    tabela_simbolos[total_simbolos].tipo = 0; // variavel declarado neste arquivo
+                    tabela_simbolos[total_simbolos].tipo = 0; // variavel .byte declarado neste arquivo
                     tabela_simbolos[total_simbolos].is_public = true;
                     contador_dados++;
                     total_simbolos++;                
                     continue;
                 }
-                else
+                else // é RÓTULO
                 {
                     strcpy(tabela_simbolos[total_simbolos].nome, palavra);
                     tabela_simbolos[total_simbolos].endereco = contador_codigo;
@@ -117,7 +119,7 @@ bool primeira_passagem (const char *arq_limpo, regra_instrucao dicionario[], sim
 
                 }
             }
-        }
+        } // até aqui ele achou os EXTERN, e GLOBALs
         indice_instrucao = buscar_instrucao(palavra, dicionario);
 
         if (indice_instrucao != -1) // a palavra é uma instrução
@@ -144,7 +146,7 @@ bool primeira_passagem (const char *arq_limpo, regra_instrucao dicionario[], sim
                 return false;
             }
 
-            // a partir daqui temos CERTEZA que é um simbolo            
+            // a partir daqui temos CERTEZA que é um simbolo LOCAL           
             
             if (!(arquivo >> proxima_palavra)) // detecta rotulo no final do arquivo
             {// Se você tentar ler a próxima palavra e FALHAR (porque o arquivo acabou)...
@@ -156,7 +158,7 @@ bool primeira_passagem (const char *arq_limpo, regra_instrucao dicionario[], sim
                 break;
             }
             
-            if (strcmp(proxima_palavra, ".byte") == 0) // detecta variavel .byte
+            if (strcmp(proxima_palavra, ".byte") == 0) // detecta variavel .byte local
             {
                 strcpy(tabela_simbolos[total_simbolos].nome, palavra);
                 tabela_simbolos[total_simbolos].endereco = contador_dados;
@@ -178,7 +180,7 @@ bool primeira_passagem (const char *arq_limpo, regra_instrucao dicionario[], sim
                     arquivo.close();
                     return false;
                 }
-                // FINALMENTE TEMOS CERTEZA QUE É UM ROTULO VALIDO locao
+                // FINALMENTE TEMOS CERTEZA QUE É UM ROTULO VALIDO local
 
                 strcpy(tabela_simbolos[total_simbolos].nome, palavra);
                 tabela_simbolos[total_simbolos].endereco = contador_codigo;

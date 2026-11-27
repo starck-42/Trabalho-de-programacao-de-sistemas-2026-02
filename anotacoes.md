@@ -172,6 +172,11 @@ EXTERN Iniciar             ; avisa que "Iniciar" vem de fora
 - estudar carregador da esp32
 - "estudar bem esse código e essa matéria pq ela trabalha muito bem os fundamentos da computação."
 
+# 27-11-2026 (a fazer)
+- revisar montador [✅]
+- testar tudo [fazendo]
+
+
 # COMANDOS PARA EXECUTAR O ROLÊ
 
 ### COMPILAR TUDO

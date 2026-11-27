@@ -28,7 +28,7 @@ bool limpar_arquivo(const char *arq_entrada, const char *arq_saida)
         {
             saida << "\n"; // mantém a linha em branco para sincronia
         }
-    }
+    } // faz isso até percorrer todas as linhas do arquivo bruto
     entrada.close();
     saida.close();
     return true;
@@ -54,7 +54,7 @@ bool limpar_linha(char *linha)
 
 int obter_linha_erro(ifstream &arquivo)
 {
-    int pos = arquivo.tellg(); // pega posição do erro
+    int pos = arquivo.tellg(); // pega posição em bytes do erro
     if (pos == -1) // erro no final do arquivo
     {
         arquivo.clear(); // limpa o ero do EOF
@@ -97,18 +97,18 @@ bool criar_ponto_objeto(const char *arq_saida, codigo mem_codigo[], simbolo tabe
     }
 
     int total_local = 0;
-    for(int i=0; i < total_simbolos; i++) // CONTA QTD DE variaveis LOCAIS
+    for(int i=0; i < total_simbolos; i++) 
     {
-        if (tabela_simbolos[i].tipo == 0)
+        if (tabela_simbolos[i].tipo == 0) // CONTA QTD DE variaveis .byte
         {
             total_local ++;
         }
     }
 
     int total_globais = 0;
-    for(int i=0; i < total_simbolos; i++) // CONTA QTD DE variaveis LOCAIS
+    for(int i=0; i < total_simbolos; i++) 
     {
-        if (tabela_simbolos[i].is_public == true)
+        if (tabela_simbolos[i].is_public == true) // CONTA QTD DE SIMBOLOS GLOBAIS
         {
             total_globais ++;
         }
@@ -117,7 +117,7 @@ bool criar_ponto_objeto(const char *arq_saida, codigo mem_codigo[], simbolo tabe
     saida << total_instrucoes << " " << total_local << "\n"; // escreve o total de instruções e total de dados locais (.byte normal (NAO GLOBAL))
     saida << total_globais << "\n";
     
-    // TABELA DE VARIAVEIS GLOBAIS
+    // escreve no .obj TABELA DE VARIAVEIS GLOBAIS
     for (int i = 0; i<total_simbolos; i++ )
     {
         if (tabela_simbolos[i].is_public)
@@ -128,7 +128,7 @@ bool criar_ponto_objeto(const char *arq_saida, codigo mem_codigo[], simbolo tabe
         }
     }
 
-    //TABELA DE VARIAVEIS EXTERNAS
+    //escreve no .obj TABELA DE VARIAVEIS EXTERNAS
     saida << total_usos << "\n";
     for (int i=0; i < total_usos; i++)
     {
@@ -155,10 +155,10 @@ int main(int argc, char *argv[]) // hmmm
     struct codigo mem_codigo[256]; // RAM para instruções
     int total_instrucoes = 0;
     
-    simbolo tabela_simbolos[64]; 
+    simbolo tabela_simbolos[64]; // para simbolos do prorio arquivo. entram no .obj dele
     int total_simbolos = 0; 
 
-    simbolo_externo tabela_usos[30];
+    simbolo_externo tabela_usos[30]; // guarda nome e endereço de variaveis externas
     int total_usos = 0;
 
     struct regra_instrucao dicionario[13] = 
@@ -172,7 +172,7 @@ int main(int argc, char *argv[]) // hmmm
     if (argc != 3)
     {
         cout <<"ERRO: Argumentos invalidos!"<< endl;
-        cout <<"Para usar o Montador: "<< argv[0]<< " <programa.txt> <meu_executavel>"<< endl;
+        cout <<"Para usar o Montador: "<< argv[0]<< " <programa.txt> <meu_objeto>"<< endl;
         return 1;
     }
 
@@ -190,7 +190,7 @@ int main(int argc, char *argv[]) // hmmm
     }
 
     if (primeira_passagem(arq_limpo, dicionario, tabela_simbolos, total_simbolos)) // cria a tabela de simbolos e detecta erros de sintaxe
-    {
+    {                                                   // caça pelas variaveis e rotulos. ESQUECE INSTRUÇÕA
         cout << "\n TABELA DE SIMBOLOS GERADA" <<endl; 
         for (int i = 0; i < total_simbolos; i++) 
         {
@@ -198,25 +198,25 @@ int main(int argc, char *argv[]) // hmmm
                  << "\t| Endereco: " << tabela_simbolos[i].endereco
                  << "\t| Tipo: ";
                  
-            if (tabela_simbolos[i].tipo == 0)
+            if (tabela_simbolos[i].tipo == 0) // .byte  GLOBAL/local
             {
-                cout << "Variavel (.byte)";
+                cout << "Variavel .byte";
             }
             else
             {
-                if (tabela_simbolos[i].tipo == 1)
+                if (tabela_simbolos[i].tipo == 1) // rótulo
                 {
-                    cout << "Rotulo (Label)";
+                    cout << "Rotulo";
                 }
                 else
                 {                            
-                    cout << "Simbolo Extern (importado)";                    
+                    cout << "Extern";  //EXTERNS                  
                 }                
             }
 
             cout <<"\t|is_public: ";
 
-            if (tabela_simbolos[i].is_public == true)
+            if (tabela_simbolos[i].is_public == true) // é global?
             {
                 cout << "sim" << endl;
             }
@@ -246,7 +246,7 @@ int main(int argc, char *argv[]) // hmmm
         }
         cout << "--------------------------------------------------------" << endl;
 
-        cout <<"\n--- TABELA DOS SIMBOLOS EXTERN E SUAS OCORRENCIAS EM MEM_CODIGO ---" << endl; // só para externs que foram usados por alguma instruções
+        cout <<"\n--- TABELA DOS SIMBOLOS EXTERN E SUAS OCORRENCIAS EM MEM_CODIGO ---" << endl; // printagem de EXTERNS usados em instruções
         for (int i = 0; i < total_usos; i++)
         {
             cout << "Nome: " << tabela_usos[i].nome
